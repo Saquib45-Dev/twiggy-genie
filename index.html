@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8ef">
+  <title>Twiggy Genie — Your food, your way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="discover"><span class="brand-mark">t</span><span>twiggy<span class="brand-light">genie</span><small>GOOD FOOD. GOOD MOOD.</small></span></a>
+      <div class="side-label">MENU</div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-page="discover"><span class="nav-icon">⌂</span> Discover</button>
+        <button class="nav-link" data-page="assistant"><span class="nav-icon">✳</span> AI Assistant <span class="new-pill">AI</span></button>
+        <button class="nav-link" data-page="orders"><span class="nav-icon">▤</span> My orders</button>
+        <button class="nav-link" data-page="favorites"><span class="nav-icon">♡</span> Favourites</button>
+      </nav>
+      <div class="sidebar-promo">
+        <div class="promo-orbit">✦</div>
+        <span class="eyebrow">A LITTLE MAGIC</span>
+        <h3>Not sure what to eat?</h3>
+        <p>Tell Genie your mood. We'll find your match.</p>
+        <button class="text-button" data-page="assistant">Ask Genie <span>→</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="help-line"><span class="help-icon">?</span><span><b>Need a hand?</b><small>We're here to help</small></span><span class="arrow">↗</span></div>
+        <div class="profile">
+          <div class="avatar">SA</div><span><b>Saquib Ansari</b><small>Food explorer</small></span><span class="dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="location-wrap"><span class="pin">⌖</span><span><small>DELIVERING TO</small><b id="locationText">Bandra West, Mumbai <span class="chevron">⌄</span></b></span></div>
+        <div class="top-actions">
+          <label class="top-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search dishes, restaurants..."></label>
+          <button class="icon-button" id="favoritesQuick" aria-label="Favourites">♡</button>
+          <button class="cart-button" id="openCart"><span>♧</span> My cart <b id="cartCount">0</b></button>
+        </div>
+      </header>
+
+      <section class="page active-page" id="page-discover">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL FOOD COMPANION</div><h1>Good food is just<br><em>a little magic away.</em></h1><p class="lead">Cravings don't wait. Let's find something delicious.</p></div><div class="welcome-sticker"><span>✳</span><b>made for<br>your cravings</b><small>FRESH • TASTY • YOU</small></div></div>
+        <section class="hero-card">
+          <div class="hero-copy"><span class="hero-tag">GENIE'S PICK OF THE DAY</span><h2>A little spice.<br>A lot of <em>happiness.</em></h2><p>Discover local favourites picked around your taste and mood.</p><button class="primary-button" data-scroll="restaurants">Explore picks <span>→</span></button></div>
+          <div class="hero-art"><div class="hero-circle circle-one"></div><div class="hero-circle circle-two"></div><div class="food-emoji">🍜</div><span class="floating-chip chip-top">✦ Made with love</span><span class="floating-chip chip-bottom">Your next fave!</span></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading"><div><span class="eyebrow">WHAT ARE YOU IN THE MOOD FOR?</span><h2>Cravings, meet choices.</h2></div><button class="plain-link" id="clearFilters">View all <span>→</span></button></div>
+          <div class="category-row" id="categoryRow">
+            <button class="category active" data-category="All"><span class="category-emoji all">✦</span><b>All food</b></button>
+            <button class="category" data-category="Pizza"><span class="category-emoji">🍕</span><b>Pizza</b></button>
+            <button class="category" data-category="Burger"><span class="category-emoji">🍔</span><b>Burgers</b></button>
+            <button class="category" data-category="Indian"><span class="category-emoji">🍛</span><b>Indian</b></button>
+            <button class="category" data-category="Asian"><span class="category-emoji">🍜</span><b>Asian</b></button>
+            <button class="category" data-category="Dessert"><span class="category-emoji">🍰</span><b>Desserts</b></button>
+            <button class="category" data-category="Healthy"><span class="category-emoji">🥗</span><b>Healthy</b></button>
+          </div>
+        </section>
+
+        <section class="section-block" id="restaurants">
+          <div class="section-heading"><div><span class="eyebrow">HANDPICKED FOR YOUR HUNGER</span><h2>Popular near you <span class="tiny-spark">✳</span></h2><p class="muted">Lovely food from lovely neighbourhood kitchens.</p></div><div class="filter-wrap"><button class="filter-button" id="sortButton">↕ <span id="sortLabel">Recommended</span></button></div></div>
+          <div class="restaurant-grid" id="restaurantGrid"></div>
+          <div class="empty-state hidden" id="emptyState"><span>🥣</span><h3>No matches just yet</h3><p>Try another search or category.</p><button class="secondary-button" id="resetSearch">Show all food</button></div>
+        </section>
+        <section class="bottom-banner"><div><span class="eyebrow">A SMARTER WAY TO ORDER</span><h2>Your cravings have a<br><em>Genie on their side.</em></h2><p>Tell us what you love, what you avoid, and what you're in the mood for.</p><button class="dark-button" data-page="assistant">Meet your AI Genie <span>✳</span></button></div><div class="banner-art">🥡<span>✨</span></div></section>
+        <footer>© 2026 Twiggy Genie <span>Made with a little extra magic ✦</span></footer>
+      </section>
+
+      <section class="page" id="page-assistant">
+        <div class="subpage-head"><span class="eyebrow">YOUR PERSONAL FOOD COMPANION</span><h1>Hey there, <em>foodie.</em></h1><p class="lead">Tell me what you're craving. I'll help you find the perfect bite.</p></div>
+        <div class="assistant-layout">
+          <div class="chat-card">
+            <div class="chat-top"><div class="genie-avatar">✳</div><div><b>Genie Assistant</b><small><span class="online-dot"></span> Here to make your day tastier</small></div><span class="ai-badge">AI POWERED</span></div>
+            <div class="chat-messages" id="chatMessages"><div class="message genie-message"><span class="mini-avatar">✳</span><div><p>Hey! I'm Genie. Tell me what sounds good today — spicy, cheesy, healthy, comforting, or something totally unexpected? 🍊</p><small>Just now</small></div></div></div>
+            <div class="suggestion-chips"><button data-prompt="I want something spicy under ₹300">🌶️ Spicy under ₹300</button><button data-prompt="Suggest a healthy lunch">🥗 Healthy lunch</button><button data-prompt="I'm craving something cheesy">🧀 Something cheesy</button></div>
+            <form class="chat-input-row" id="chatForm"><input id="chatInput" placeholder="Ask Genie anything about food..." autocomplete="off"><button type="submit" aria-label="Send message">↑</button></form>
+            <div class="chat-disclaimer">Genie is a demo assistant. Recommendations are sample data.</div>
+          </div>
+          <aside class="assistant-aside"><div class="preference-card"><span class="eyebrow">MAKE IT YOURS</span><h3>Your food preferences</h3><p>Help Genie find better matches.</p><label class="pref-label">Diet preference</label><select id="dietSelect"><option value="Any">No preference</option><option>Vegetarian</option><option>Vegan</option><option>Non-vegetarian</option></select><label class="pref-label">Budget per person</label><select id="budgetSelect"><option value="500">Any budget</option><option value="200">Under ₹200</option><option value="300">Under ₹300</option><option value="400">Under ₹400</option></select><label class="pref-label">Avoid ingredients</label><input id="avoidInput" placeholder="e.g. peanuts, dairy"><button class="primary-button full-button" id="savePrefs">Save preferences <span>✓</span></button></div><div class="tip-card"><span>✦ GENIE TIP</span><p>The more you tell me about your taste, the better I can tailor your suggestions.</p></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-orders">
+        <div class="subpage-head"><span class="eyebrow">YOUR DELICIOUS HISTORY</span><h1>Order <em>stories.</em></h1><p class="lead">All your bites, in one happy place.</p></div>
+        <div class="orders-card" id="ordersList"><div class="empty-orders"><span>🛍️</span><h3>Your next favourite meal is waiting.</h3><p>Once you place a demo order, you'll find it here.</p><button class="primary-button" data-page="discover">Explore restaurants →</button></div></div>
+      </section>
+
+      <section class="page" id="page-favorites">
+        <div class="subpage-head"><span class="eyebrow">THE ONES YOU LOVE</span><h1>Your <em>favourites.</em></h1><p class="lead">A little collection of your go-to goodness.</p></div>
+        <div class="restaurant-grid" id="favoritesGrid"></div>
+        <div class="empty-state" id="favoritesEmpty"><span>♡</span><h3>No favourites saved yet</h3><p>Tap the heart on a restaurant to keep it close.</p><button class="primary-button" data-page="discover">Find your favourites</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><div><span class="eyebrow">YOUR GOODIES</span><h2>Your cart <span id="drawerCount">(0)</span></h2></div><button class="close-button" id="closeCart">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><span>🧺</span><h3>Your cart is taking a little nap.</h3><p>Add something delicious to wake it up.</p></div><div class="cart-summary hidden" id="cartSummary"><div><span>Subtotal</span><b id="subtotal">₹0</b></div><div><span>Delivery</span><b id="deliveryFee">₹30</b></div><div class="total-row"><span>Total</span><b id="total">₹0</b></div><button class="primary-button full-button" id="checkoutButton">Review order <span>→</span></button><small class="safe-note">🔒 Demo checkout · No payment is collected</small></div></aside>
+
+  <div class="modal-wrap" id="orderModal"><div class="modal-card"><button class="close-button modal-close" id="closeModal">×</button><div class="modal-icon">✦</div><span class="eyebrow">ONE LAST LOOK</span><h2>Ready for something <em>delicious?</em></h2><p class="modal-desc">Review your demo order before confirming.</p><div id="previewItems" class="preview-items"></div><div class="preview-total"><span>Total</span><b id="previewTotal">₹0</b></div><div class="modal-actions"><button class="secondary-button" id="backToCart">Back to cart</button><button class="primary-button" id="confirmOrder">Confirm demo order ✓</button></div><small class="safe-note">This is a front-end prototype. No real order will be sent.</small></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
